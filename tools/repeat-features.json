@@ -1,0 +1,64 @@
+[
+  {
+    "label": "底板",
+    "op": "add",
+    "profile": "polygon",
+    "plane": "XY",
+    "start": 0,
+    "depth": 10,
+    "diameter": null,
+    "points": [
+      [
+        -50,
+        -30
+      ],
+      [
+        50,
+        -30
+      ],
+      [
+        50,
+        30
+      ],
+      [
+        -50,
+        30
+      ]
+    ]
+  },
+  {
+    "label": "顶面盲孔",
+    "op": "cut",
+    "profile": "circle",
+    "plane": "XY",
+    "start": 10,
+    "depth": -4,
+    "diameter": 6,
+    "points": [
+      [
+        -30,
+        10
+      ]
+    ],
+    "facePoint": [
+      -30,
+      10,
+      10
+    ]
+  },
+  {
+    "label": "孔阵列",
+    "op": "linearPattern",
+    "seed": 2,
+    "count": 3,
+    "pitch": 15,
+    "direction": "X"
+  },
+  {
+    "label": "镜像孔",
+    "op": "mirror",
+    "seed": 2,
+    "plane": "ZX",
+    "start": 0
+  }
+]

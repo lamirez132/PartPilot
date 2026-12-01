@@ -1,0 +1,564 @@
+{
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "feature": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "chamfer",
+                "fillet"
+              ]
+            },
+            "size": {
+              "type": "number"
+            },
+            "anchors": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "required": [
+            "label",
+            "op",
+            "size",
+            "anchors"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "plane": {
+              "type": "string",
+              "enum": [
+                "XY",
+                "YZ",
+                "ZX"
+              ]
+            },
+            "start": {
+              "type": "number"
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "holeWizard"
+              ]
+            },
+            "holeType": {
+              "type": "string",
+              "enum": [
+                "bottomTap",
+                "countersink",
+                "counterbore"
+              ]
+            },
+            "size": {
+              "type": "string"
+            },
+            "facePoint": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "through": {
+              "type": "boolean"
+            },
+            "diameter": {
+              "type": "number"
+            },
+            "depth": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "threadDepth": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "headDiameter": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "headDepth": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "headAngle": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "label",
+            "plane",
+            "start",
+            "op",
+            "holeType",
+            "size",
+            "facePoint",
+            "center",
+            "through",
+            "diameter",
+            "depth",
+            "threadDepth",
+            "headDiameter",
+            "headDepth",
+            "headAngle"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "shell"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "plane": {
+              "type": "string",
+              "enum": [
+                "XY",
+                "YZ",
+                "ZX"
+              ]
+            },
+            "start": {
+              "type": "number"
+            },
+            "facePoint": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "thickness": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "plane",
+            "start",
+            "facePoint",
+            "thickness"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "draft"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "neutralPoint": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "targetPoint": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "angle": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "neutralPoint",
+            "targetPoint",
+            "angle"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "offsetSurface"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "targetPoint": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "offset": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "targetPoint",
+            "offset"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "subtractBodies"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "mainBody": {
+              "type": "string"
+            },
+            "toolBody": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "mainBody",
+            "toolBody"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "rib"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "sketch": {
+              "type": "string"
+            },
+            "thickness": {
+              "type": "number"
+            },
+            "reverse": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "sketch",
+            "thickness",
+            "reverse"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "weldMember"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "sketch": {
+              "type": "string"
+            },
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "sketch",
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "combineAdd"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "mainBody": {
+              "type": "string"
+            },
+            "toolBody": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "mainBody",
+            "toolBody"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "combineIntersect"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "mainBody": {
+              "type": "string"
+            },
+            "toolBody": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "mainBody",
+            "toolBody"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "thicken"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "surface": {
+              "type": "string"
+            },
+            "thickness": {
+              "type": "number"
+            },
+            "reverse": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "surface",
+            "thickness",
+            "reverse"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "profileExtrude"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "sketch": {
+              "type": "string"
+            },
+            "depth": {
+              "type": "number"
+            },
+            "cut": {
+              "type": "boolean"
+            },
+            "symmetric": {
+              "type": "boolean"
+            },
+            "merge": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "sketch",
+            "depth",
+            "cut",
+            "symmetric",
+            "merge"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "sketchLoft"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "sketchSweep"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "type": "string",
+              "enum": [
+                "reorder"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "moving": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "before": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "label",
+            "moving",
+            "target",
+            "before"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "request",
+    "note",
+    "feature"
+  ],
+  "additionalProperties": false
+}

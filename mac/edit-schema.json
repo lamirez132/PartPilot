@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"key": {"type": "string"}, "value": {"type": "number"}, "note": {"type": "string"}}, "required": ["key", "value", "note"], "additionalProperties": false}

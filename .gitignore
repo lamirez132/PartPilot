@@ -1,0 +1,6 @@
+node_modules/
+build-worker.js
+.DS_Store
+dist/
+*.log
+.env*

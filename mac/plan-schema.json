@@ -1,0 +1,742 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "question",
+        "unsupported"
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "add",
+                  "cut"
+                ]
+              },
+              "plane": {
+                "type": "string",
+                "enum": [
+                  "XY",
+                  "YZ",
+                  "ZX"
+                ]
+              },
+              "start": {
+                "type": "number"
+              },
+              "depth": {
+                "type": "number"
+              },
+              "profile": {
+                "type": "string",
+                "enum": [
+                  "polygon",
+                  "circle"
+                ]
+              },
+              "diameter": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "facePoint": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "label",
+              "op",
+              "plane",
+              "start",
+              "depth",
+              "profile",
+              "diameter",
+              "points",
+              "facePoint"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "chamfer",
+                  "fillet"
+                ]
+              },
+              "size": {
+                "type": "number"
+              },
+              "anchors": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "required": [
+              "label",
+              "op",
+              "size",
+              "anchors"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "revolve",
+                  "revolveCut"
+                ]
+              },
+              "plane": {
+                "type": "string",
+                "enum": [
+                  "XY",
+                  "YZ",
+                  "ZX"
+                ]
+              },
+              "start": {
+                "type": "number"
+              },
+              "axis": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "facePoint": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "number"
+                }
+              },
+              "angle": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "op",
+              "plane",
+              "start",
+              "axis",
+              "points",
+              "facePoint",
+              "angle"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "linearPattern"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "X",
+                  "Y",
+                  "Z"
+                ]
+              },
+              "pitch": {
+                "type": "number"
+              },
+              "count": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "op",
+              "label",
+              "seed",
+              "direction",
+              "pitch",
+              "count"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "mirror"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "plane": {
+                "type": "string",
+                "enum": [
+                  "XY",
+                  "YZ",
+                  "ZX"
+                ]
+              },
+              "start": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "op",
+              "label",
+              "seed",
+              "plane",
+              "start"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "plane": {
+                "type": "string",
+                "enum": [
+                  "XY",
+                  "YZ",
+                  "ZX"
+                ]
+              },
+              "start": {
+                "type": "number"
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "holeWizard"
+                ]
+              },
+              "holeType": {
+                "type": "string",
+                "enum": [
+                  "bottomTap",
+                  "countersink",
+                  "counterbore"
+                ]
+              },
+              "size": {
+                "type": "string"
+              },
+              "facePoint": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "center": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "through": {
+                "type": "boolean"
+              },
+              "diameter": {
+                "type": "number"
+              },
+              "depth": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "threadDepth": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "headDiameter": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "headDepth": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "headAngle": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "plane",
+              "start",
+              "op",
+              "holeType",
+              "size",
+              "facePoint",
+              "center",
+              "through",
+              "diameter",
+              "depth",
+              "threadDepth",
+              "headDiameter",
+              "headDepth",
+              "headAngle"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "shell"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "plane": {
+                "type": "string",
+                "enum": [
+                  "XY",
+                  "YZ",
+                  "ZX"
+                ]
+              },
+              "start": {
+                "type": "number"
+              },
+              "facePoint": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "thickness": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "op",
+              "label",
+              "plane",
+              "start",
+              "facePoint",
+              "thickness"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "loft"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "plane": {
+                "type": "string",
+                "enum": [
+                  "XY",
+                  "YZ",
+                  "ZX"
+                ]
+              },
+              "start": {
+                "type": "number"
+              },
+              "end": {
+                "type": "number"
+              },
+              "center": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "topCenter": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "diameter": {
+                "type": "number"
+              },
+              "topDiameter": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "op",
+              "label",
+              "plane",
+              "start",
+              "end",
+              "center",
+              "topCenter",
+              "diameter",
+              "topDiameter"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "circularPattern"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "X",
+                  "Y",
+                  "Z"
+                ]
+              },
+              "axisPoint": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "count": {
+                "type": "integer"
+              },
+              "seed": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "op",
+              "label",
+              "direction",
+              "axisPoint",
+              "count",
+              "seed"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "plane": {
+                "type": "string",
+                "enum": [
+                  "XY",
+                  "YZ",
+                  "ZX"
+                ]
+              },
+              "start": {
+                "type": "number"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "sweep"
+                ]
+              },
+              "diameter": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "label",
+              "plane",
+              "start",
+              "points",
+              "op",
+              "diameter"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "plane": {
+                "type": "string",
+                "enum": [
+                  "XY",
+                  "YZ",
+                  "ZX"
+                ]
+              },
+              "start": {
+                "type": "number"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "sheetBase"
+                ]
+              },
+              "depth": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "label",
+              "plane",
+              "start",
+              "points",
+              "op",
+              "depth"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "gridPattern"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "X",
+                  "Y",
+                  "Z"
+                ]
+              },
+              "pitch": {
+                "type": "number"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "direction2": {
+                "type": "string",
+                "enum": [
+                  "X",
+                  "Y",
+                  "Z"
+                ]
+              },
+              "pitch2": {
+                "type": "number"
+              },
+              "count2": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "op",
+              "label",
+              "seed",
+              "direction",
+              "pitch",
+              "count",
+              "direction2",
+              "pitch2",
+              "count2"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "plane": {
+                "type": "string",
+                "enum": [
+                  "XY",
+                  "YZ",
+                  "ZX"
+                ]
+              },
+              "start": {
+                "type": "number"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "bentSheet"
+                ]
+              },
+              "width": {
+                "type": "number"
+              },
+              "thickness": {
+                "type": "number"
+              },
+              "innerRadius": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "label",
+              "plane",
+              "start",
+              "points",
+              "op",
+              "width",
+              "thickness",
+              "innerRadius"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "append",
+        "replace"
+      ]
+    }
+  },
+  "required": [
+    "status",
+    "note",
+    "name",
+    "features",
+    "mode"
+  ],
+  "additionalProperties": false
+}
